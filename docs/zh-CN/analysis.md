@@ -1,23 +1,23 @@
-# 最新版本分析与开源化报告
+# 上游版本评估与开源强化报告
 
 [English (default)](../en/analysis.md) | 简体中文
 
-日期：2026-12-18  
-对象：`C:\Users\mo\Downloads\96_代码副本` 中与「多 USB / 多电脑实时数据打通」相关的全部资料  
-产出：本仓库 `dualshare-xn` v1.1.0（基于最新版 v1.0-EVK 的开源强化版）
+日期：2026-12-19  
+对象：上游 DualShare XN 纯 USB 版本评估与开源强化审计（基线 v1.0-EVK，2026-11-13）  
+产出：本仓库 `dualshare-xn` v1.2.1（基于上游 v1.0-EVK 的开源强化版）
 
 ---
 
-## 1. 资料盘点与「最新版本」判定
+## 1. 上游版本评估与基线判定
 
-### 1.1 目录内相关压缩包（按修改时间排序）
+### 1.1 候选 DualShare 版本（按发布时间排序）
 
 | 文件 | 修改时间 | 大小 | 定位 |
 |---|---|---:|---|
 | `DualShare_X1_Engineering_Kit_v0.3.zip` | 2026-11-13 08:20 | 4,841,513 B | DualShare X1 工程交付包 v0.3：Go 控制器 + **USB NCM 虚拟网卡 + HTTPS Web UI**，目标硬件为双 USB-C Device 端口 + PCIe x1 独立 USB Host |
 | `DualShare_X1_CN_PCT_Patent_Drafts_2026-11-13.zip` | 2026-11-13 08:37 | 433,371 B | X1 的中国/PCT 专利草案（**未提交、未授权**，附 FTO 风险备忘） |
 | `DualShare_XN_OffShelf_Kit_V1.zip` | 2026-11-13 10:21 | 574,500 B | DualShare XN 现成件套件 v1.0：树莓派 4B + 交换机 + 双 USB→RJ45 + **私有 SMB**（USB-Ethernet 路线） |
-| `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13 (1).zip` | **2026-11-13 11:21** | 819,730 B | **DualShare XN 纯 USB 企业级验证套件 v1.0-EVK**：Python 服务端/CLI/GUI + USB CDC ACM ↔ UART 串口链路 + Pico 固件源码，**全面删除网络** |
+| `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13.zip` | **2026-11-13 11:21** | 819,730 B | **DualShare XN 纯 USB 企业级验证套件 v1.0-EVK**：Python 服务端/CLI/GUI + USB CDC ACM ↔ UART 串口链路 + Pico 固件源码，**全面删除网络** |
 
 四个 DualShare 包的 SHA-256（前 64 位完整值）：
 
@@ -25,24 +25,23 @@
 0e8c0351fd0c0dd77e139e041eeba27cd1afd5b3ea127fa72c75f2b3ee76dc2b *DualShare_X1_Engineering_Kit_v0.3.zip
 74587b8e37004cdfcbb7765190687dcdea90147a960cc3d0da2a8b7b475dd416 *DualShare_X1_CN_PCT_Patent_Drafts_2026-11-13.zip
 b46bacff3be19bd50d87e8fb48225acd2e790db21c080c87fdedea75781bf07d *DualShare_XN_OffShelf_Kit_V1.zip
-2b87e99de2803775dbb2a7ed46f5b0c8260fe7fdd84596c36391d64fd88c89b4 *DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13 (1).zip
+2b87e99de2803775dbb2a7ed46f5b0c8260fe7fdd84596c36391d64fd88c89b4 *DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13.zip
 ```
 
-> 文件名中的 `(1)` 是下载副本命名；目录内没有同名不带 `(1)` 的另一份副本，未做内容合并。
+> 归档大小、时间与 SHA-256 作为来源记录；上游基线仅作只读使用。
 
-### 1.2 判定结论
+### 1.2 基线判定结论
 
-**最新版本 = `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`（v1.0-EVK，2026-11-13 11:21）。**
+**上游基线 = `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`（v1.0-EVK，2026-11-13 11:21）。**
 
 依据：
 
-1. 时间上晚于 X1 工程包（08:20）、X1 专利草案（08:37）与 XN 现成件套件（10:21），是 DualShare 系列中最后修改的一份；
-2. 架构上是 XN 系列的最终形态：release notes 明确「保留多主机文件级一致性能力，**全面删除网络依赖**，用 USB CDC ACM + UART 实现双/多独立主机通信」；
-3. 目录内另有更晚的 `src.zip`（2026-12-16）及 `ip-compliance-*`、`nexus_*`、`ProgramVault_*`、`Cloudflare-Static-Deploy-v1.zip` 等，但分别为 `aibot_common` RPA 脚本集、IP 合规扫描、量化研究/销售 OS、CNC/PLC 程序保险箱与静态站点部署，**与多 USB 多电脑数据打通无关**，不纳入本项目；`ProgramVault_*` 属于既有独立合成项目，不在本轮范围。
+1. 在候选 DualShare 归档中发布时间最晚，晚于 X1 工程包（08:20）、X1 专利草案（08:37）与 XN 现成件套件（10:21）；
+2. 架构上是 XN 系列的最终形态：release notes 明确「保留多主机文件级一致性能力，**全面删除网络依赖**，用 USB CDC ACM + UART 实现双/多独立主机通信」。
 
-### 1.3 四套 DualShare 资料对比
+### 1.3 三种 DualShare 版本对比
 
-| 维度 | X1 v0.3 | XN OffShelf v1 | XN PureUSB v1.0-EVK（最新） |
+| 维度 | X1 v0.3 | XN OffShelf v1 | XN PureUSB v1.0-EVK（基线） |
 |---|---|---|---|
 | 主机→控制器物理链路 | USB-C Device，控制器暴露 **USB NCM 网卡** | USB→RJ45 网卡 + 千兆交换机 | **USB CDC ACM 串口**（Pico）+ 3.3V UART |
 | 主机看到的设备 | 虚拟网卡 + HTTPS Web UI / SMB | SMB 网络共享盘 | USB 串口（COM / ttyACM），**无网络接口** |
@@ -124,7 +123,7 @@ ERROR test_empty_upload: PermissionError: [Errno 13] ... NamedTemporaryFile
 - 工程：`scripts/`（`provision_keys.py`、`test_host_pair.py`、`check_controller.sh`、`install_controller.sh` 适配 `src/` 布局并避免不安全的宽松权限）、`configs/`（systemd/udev/fstab/离线模板）、`firmware/pico_cdc_uart/`（上游源码原样保留，未编译）、`pyproject.toml`、`requirements.txt`、`LICENSE`、`.gitignore`。
 - 文档：`README.md`（English default）/`README.zh-CN.md`、`CHANGELOG.md`/`CHANGELOG.zh-CN.md`、`CONTRIBUTING.md`/`CONTRIBUTING.zh-CN.md`、`SECURITY.md`；专题文档 `docs/en/`（English default）与 `docs/zh-CN/`（中文）各含 `analysis`、`architecture`、`installation`、`security`、`acceptance`、`operations`、`roadmap-and-gen2`。
 
-### 5.2 实测记录（本机 Windows，Python 3.8.8）
+### 5.2 实测记录（Windows，Python 3.8.8）
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
@@ -154,7 +153,7 @@ ERROR test_empty_upload: PermissionError: [Errno 13] ... NamedTemporaryFile
 
 ---
 
-## 7. 为什么选 MIT 开源与资料取舍
+## 7. MIT 许可选择与范围取舍
 
 - 上游三份相关包（X1、XN OffShelf、XN PureUSB）均声明 MIT；保留上游版权声明与 `LICENSE` 即可合法重写/再分发，无 copyleft 冲突。第三方组件（pico-sdk、TinyUSB、pyserial）许可证与 SBOM 义务在 `docs/zh-CN/roadmap-and-gen2.md` / `docs/en/roadmap-and-gen2.md` 声明。
 - **未纳入仓库**：上游 `docs/*.docx`、`*.pdf` 二进制手册与 `release/*.pyz` 预打包产物、`SHA256SUMS.txt`（指向旧目录结构，已失效）；相关工程结论改写入本仓库 `docs/` 并按新目录校正。

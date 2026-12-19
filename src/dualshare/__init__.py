@@ -5,5 +5,5 @@ The optional pyserial dependency is only needed on hosts that talk to real
 CDC/ACM serial ports (client CLI/GUI and controller server).
 """
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 PROTOCOL = "DSXN/1"

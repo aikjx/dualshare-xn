@@ -4,6 +4,25 @@
 
 本文件记录项目的重要变更。
 
+## v1.2.1 — 对外发布清理与仓库卫生（2026-12-19）
+
+文档与仓库呈现版本；**协议、存储与测试行为不变**（线协议 DSXN/1 不变，27 项测试不变）。
+
+### 变更
+
+- 清除全部文档中的工作站专属路径与目录引用；来源说明只保留公开上游版本名与归档 SHA-256。
+- 修正文档一致性：三种版本对比措辞、版本引用、中文验收文档的 `compileall` 命令（`src tests scripts`）。
+- 明确依赖说明：`pyserial==3.5` 是唯一第三方运行时依赖，且仅由真实串口客户端/控制器代码导入。
+
+### 新增
+
+- `SUPPORT.md`（支持范围与问题分流）、`.gitattributes`（LF 规范化）与 `.editorconfig`（UTF-8/LF 编辑器默认）；
+  已在 `docs/README.md` 与 README 目录树中登记。
+
+### 未变边界
+
+- 仅软件级 L0 证据；真实硬件、固件编译烧录、PCB/EMC、安规与量产认证仍未验证/未完成。
+
 ## v1.2.0 — 企业级目录结构与双语文档（2026-12-18）
 
 仓库工程化版本；**线协议 DSXN/1 不变**。
@@ -18,7 +37,7 @@
   （`analysis`、`architecture`、`installation`、`security`、`acceptance`、`operations`、`roadmap-and-gen2`）。
 - 文档默认语言改为英文：`README.md` 为英文并链接 `README.zh-CN.md`；新增中文对照
   `CHANGELOG.zh-CN.md`、`CONTRIBUTING.zh-CN.md`。
-- `my-projects` 索引条目更新至新版本与新结构。
+- 项目索引条目更新至新版本与新结构。
 
 ### 新增
 
@@ -67,7 +86,7 @@
 
 - `dualshare.demo`：无硬件三主机端到端演示（并发独立上传、同名创建竞争、版本冲突、只读拒绝、事件增量）。
 - `tests/test_hardening.py`：针对上述修复的回归测试（共 14 项，含配置校验、坏帧排空、协议 ASCII 严格性）。
-- 双语分析报告 `docs/en/analysis.md` / `docs/zh-CN/analysis.md`：最新版本判定、四套资料对比、审计发现
+- 双语分析报告 `docs/en/analysis.md` / `docs/zh-CN/analysis.md`：上游版本评估、三种版本对比、审计发现
   （F1–F9）与修复证据。
 - 完整开源工程文档：README、CHANGELOG、`architecture`、`installation`、`security`、`acceptance`、
   `operations`、`roadmap-and-gen2`（双语）。

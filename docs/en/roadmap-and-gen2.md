@@ -35,7 +35,7 @@ English (default) | [简体中文](../zh-CN/roadmap-and-gen2.md)
 - Mainland China: assess applicable CCC, EMC, electrical safety, RoHS and labelling requirements; pure USB without network is not automatically exempt from all industry regulations.
 - International: assess EU EMC/RoHS/CE, FCC Part 15, Japan VCCI/PSE, etc. (confirmed by labs per actual sales countries).
 - USB: sample VID/PID `0xCAFE` is development-only; production must obtain lawful VID/PID and verify driver compatibility; USB-IF marks require licensing.
-- Patents: the X1 CN/PCT drafts in `96_代码副本` are **unfiled and ungranted**; multi-host USB shared storage has prior art (e.g., US7627708B2, JP2006155067A). Do not describe the drafts as granted or as an FTO pass; obtain patent-agent search and assessment before commercial deployment.
+- Patents: the upstream X1 CN/PCT drafts are **unfiled and ungranted**; multi-host USB shared storage has prior art (e.g., US7627708B2, JP2006155067A). Do not describe the drafts as granted or as an FTO pass; obtain patent-agent search and assessment before commercial deployment.
 - Third-party components: Pico SDK, TinyUSB, pyserial and Linux/distro components follow their own licenses; production needs SBOM, source disclosure and security update policy.
 
 ## 5. Release Gates (All Outstanding)

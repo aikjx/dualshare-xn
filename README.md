@@ -1,17 +1,16 @@
 # DualShare XN — Pure-USB Multi-Host Shared Storage
 
-**Open-Source Hardened Edition v1.2.0** · English (default) | [简体中文](README.zh-CN.md)
+**Open-Source Hardened Edition v1.2.1** · English (default) | [简体中文](README.zh-CN.md)
 
 > Multiple computers each connect over their own USB cable to a dedicated USB CDC device.
 > A central Linux controller exclusively owns the USB drive. Every host works on the **same file tree** —
 > concurrent uploads/downloads, directories, rename, soft delete — and synchronizes through incremental
 > change polling. **No USB NIC, no IP, no SMB, no RNDIS/NCM, no physical switch.**
 
-This repository is the open-source, auditable, hardened edition of
-`DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13` (v1.0-EVK, 2026-11-13), the latest
-pure-USB edition found in the source material directory `96_代码副本`. See
-[`docs/en/analysis.md`](docs/en/analysis.md) for the version determination, comparison with
-older editions, code-audit findings (F1–F9), and fix evidence.
+This repository is the open-source, auditable, hardened edition of the upstream
+**DualShare XN PureUSB Enterprise EVK v1.0-EVK** (MIT, 2026-11-13). See
+[`docs/en/analysis.md`](docs/en/analysis.md) for the upstream release evaluation, comparison with
+earlier editions, code-audit findings (F1–F9), and fix evidence.
 
 > **Honest boundary — read first.** This is a runnable **software reference implementation / P0 proof of concept**,
 > not a certified industrial product. Real Pico firmware has not been compiled or flashed in this repository's
@@ -49,7 +48,8 @@ python -m pip install -e .                  # optional: editable install for CLI
 python -m dualshare.demo                    # hardware-free 3-host end-to-end demo
 ```
 
-Real serial CLI/controller additionally need `pyserial==3.5` (`requirements.txt`).
+Real serial CLI/controller code imports `pyserial==3.5` (`requirements.txt`), the only third-party
+runtime dependency; the core, tests and demo use only the standard library.
 
 Install as a command-line tool (optional):
 
@@ -132,8 +132,11 @@ strictly increasing `seq`); wire format is unchanged and interoperates with v1.0
 ├── CONTRIBUTING.md            Contribution guide (default English)
 ├── CONTRIBUTING.zh-CN.md      Chinese contribution guide
 ├── SECURITY.md                Security policy (English default; GitHub entry point)
+├── SUPPORT.md                 Support scope and issue routing
 ├── CODE_OF_CONDUCT.md         Contributor Covenant
 ├── LICENSE                    MIT
+├── .gitattributes             LF normalization
+├── .editorconfig              Editor encoding/whitespace defaults
 ├── pyproject.toml             Packaging (src layout, CLI entry points)
 ├── requirements.txt           pyserial==3.5
 ├── src/
@@ -145,7 +148,7 @@ strictly increasing `seq`); wire format is unchanged and interoperates with v1.0
 │       ├── client.py          Host CLI client
 │       ├── gui.py             tkinter desktop file manager
 │       └── demo.py            Hardware-free end-to-end demo
-├── tests/                     Unit tests and v1.1.0 hardening regression tests
+├── tests/                     Unit tests and hardening regression tests
 ├── scripts/                   Key provisioning, pair acceptance, preflight, installer
 ├── configs/                   systemd unit, udev rules, fstab/offline templates
 ├── firmware/pico_cdc_uart/    RP2040 USB CDC ↔ UART bridge source (not built here)
@@ -160,7 +163,7 @@ strictly increasing `seq`); wire format is unchanged and interoperates with v1.0
 
 | Document | Contents |
 |---|---|
-| [`docs/en/analysis.md`](docs/en/analysis.md) | Latest-version determination, four-edition comparison, audit findings F1–F9, fix evidence, residual risks |
+| [`docs/en/analysis.md`](docs/en/analysis.md) | Upstream release evaluation, three-edition comparison, audit findings F1–F9, fix evidence, residual risks |
 | [`docs/en/architecture.md`](docs/en/architecture.md) | Architecture, DSXN/1 frames, all operations, invariants, persistence |
 | [`docs/en/installation.md`](docs/en/installation.md) | BOM/wiring, controller mount & install, provisioning, client usage, safe eject |
 | [`docs/en/security.md`](docs/en/security.md) | Threat model, implemented vs missing controls, production security gates |
@@ -178,5 +181,5 @@ strictly increasing `seq`); wire format is unchanged and interoperates with v1.0
 - Upstream source: `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13` (v1.0-EVK, MIT).
 - Third-party components (Pico SDK, TinyUSB, pyserial) follow their own licenses; complete SBOM and compliance
   assessment are required before production.
-- Patents: the X1 patent files in the source material are unfiled, ungranted drafts. This repository grants no
-  patent rights and makes no freedom-to-operate conclusion.
+- Patents: the upstream X1 patent drafts are unfiled and ungranted. This repository grants no patent rights
+  and makes no freedom-to-operate conclusion.

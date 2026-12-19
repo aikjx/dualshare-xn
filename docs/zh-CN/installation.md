@@ -18,7 +18,7 @@
 
 预算量级：约 ¥145–705（取决于是否已有 Linux 主机，未含税/运费/工时）。这不是认证量产 BOM。
 
-厂家资料（上游提供）：
+厂商参考资料（上游提供）：
 
 - RP2040：https://www.raspberrypi.com/products/rp2040/specifications/
 - Pico SDK：https://github.com/raspberrypi/pico-examples

@@ -6,7 +6,7 @@
 
 | 级别 | 内容 | 当前状态 |
 |---|---|---|
-| L0 | 本机 Python 模拟协议链路（`unittest` + `demo`） | **已通过**（见 §2） |
+| L0 | 进程内 Python 模拟协议链路（`unittest` + `demo`） | **已通过**（见 §2） |
 | L1 | 两台真实电脑 + 2 Pico + 2 USB-UART(RTS/CTS) + Linux + U 盘 | **未执行** |
 | L2 | N=4/8 扩展、跨 OS 组合、并发性能与长稳 | **未执行** |
 | L3 | EVT PCB、ESD、EMC、环境可靠性与工业认证 | **未执行** |
@@ -15,7 +15,7 @@
 
 - `python -m unittest discover -s tests -v` → **27 tests, OK (skipped=1)**；跳过项为 POSIX 冒号文件名兼容用例（Windows 不可创建）。
 - `python -m dualshare.demo` → `ok=true`，6 步全部通过。
-- `python -m compileall -q dualshare tests scripts` → 通过。
+- `python -m compileall -q src tests scripts` → 通过。
 - `bash -n scripts/check_controller.sh scripts/install_controller.sh` → 通过。
 - 上游基线：同一环境运行 v1.0-EVK 自带测试 12 通过 / 1 失败（`test_empty_upload` 的 Windows 文件锁测试缺陷，上游 Linux 报告 13 通过）。
 

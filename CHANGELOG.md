@@ -5,6 +5,30 @@ English (default) | [简体中文](CHANGELOG.zh-CN.md)
 All notable changes to this project are documented here. Format loosely follows Keep a Changelog;
 versions follow Semantic Versioning for the software reference implementation.
 
+## v1.2.1 — Publication Cleanup and Repository Hygiene (2026-12-19)
+
+Documentation and repository-presentation release; **no protocol, storage, or test behavior
+changes** (wire protocol DSXN/1 unchanged, 27-test suite unchanged).
+
+### Changed
+
+- Removed workstation-specific path and directory references from all documentation; provenance now
+  refers only to the public upstream release name and archive SHA-256.
+- Corrected documentation consistency: three-edition comparison wording, version references, and the
+  Chinese acceptance `compileall` command (`src tests scripts`).
+- Clarified dependency wording: `pyserial==3.5` is the only third-party runtime dependency and is
+  imported only by real serial client/controller code.
+
+### Added
+
+- `SUPPORT.md` (support scope and issue routing), `.gitattributes` (LF normalization) and
+  `.editorconfig` (UTF-8/LF editor defaults); linked from `docs/README.md` and the README layout.
+
+### Unchanged boundaries
+
+- Software-level L0 evidence only; real hardware, firmware build/flash, PCB/EMC, safety and
+  production certification remain unverified/not done.
+
 ## v1.2.0 — Enterprise Layout and Bilingual Documentation (2026-12-18)
 
 Repository engineering release; **wire protocol DSXN/1 unchanged**.
@@ -21,7 +45,7 @@ Repository engineering release; **wire protocol DSXN/1 unchanged**.
   `operations`, `roadmap-and-gen2`).
 - Made English the default documentation language: `README.md` is English with a link to `README.zh-CN.md`;
   added bilingual `CHANGELOG.zh-CN.md` and `CONTRIBUTING.zh-CN.md`.
-- Updated the `my-projects` index entry to the new version and layout.
+- Updated the project index entry to the new version and layout.
 
 ### Added
 
@@ -82,7 +106,7 @@ directly.
   creation race, version conflict, read-only rejection, incremental events).
 - `tests/test_hardening.py`: regression tests for the fixes above (14 items including config validation,
   bad-frame drain, protocol ASCII strictness).
-- `docs/en/analysis.md` and `docs/zh-CN/analysis.md`: latest-version determination, four-edition comparison,
+- `docs/en/analysis.md` and `docs/zh-CN/analysis.md`: upstream release evaluation, three-edition comparison,
   audit findings (F1–F9) and fix evidence.
 - Complete open-source documentation: README, CHANGELOG, `architecture`, `installation`, `security`,
   `acceptance`, `operations`, `roadmap-and-gen2` (bilingual).

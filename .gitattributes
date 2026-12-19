@@ -1,0 +1,4 @@
+# Normalize text files to LF in the repository, independent of core.autocrlf.
+* text=auto eol=lf
+*.key binary
+*.pyc binary

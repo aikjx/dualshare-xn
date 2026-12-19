@@ -1,14 +1,13 @@
 # DualShare XN — 纯 USB 多主机共享存储
 
-**开源强化版 v1.2.0** · [English](README.md)（默认） | 简体中文
+**开源强化版 v1.2.1** · [English](README.md)（默认） | 简体中文
 
 > 多台电脑各用一根 USB 线接入自己的 USB CDC 设备，中央 Linux 控制器**独占**管理 U 盘；
 > 所有电脑访问**同一棵树**，并发上传/下载/改名/建目录/软删除，并通过事件序号增量轮询同步。
 > **没有 USB 网卡、没有 IP、没有 SMB、没有 RNDIS/NCM、没有物理切换开关。**
 
-本仓库是资料目录 `96_代码副本` 中**时间最新**的纯 USB 版本
-`DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`（v1.0-EVK，2026-11-13）的开源化、可审计与缺陷修复版本。
-版本判定过程、与旧版本对比、代码审计发现（F1–F9）与修复证据见
+本仓库是上游 **DualShare XN PureUSB Enterprise EVK v1.0-EVK**（MIT，2026-11-13）的开源化、可审计与缺陷修复版本。
+上游版本评估、与旧版本对比、代码审计发现（F1–F9）与修复证据见
 [`docs/en/analysis.md`](docs/en/analysis.md)（English）与 [`docs/zh-CN/analysis.md`](docs/zh-CN/analysis.md)（中文）。
 
 > **诚实边界（先读）**：这是可运行、可复现的**软件参考实现 / P0 原理样机**，不是已认证的工业产品。
@@ -45,8 +44,8 @@ python -m pip install -e .                  # 可选：可编辑安装以获得 
 python -m dualshare.demo                    # 三主机并发/冲突/只读/事件增量 的无硬件端到端演示
 ```
 
-真实串口客户端/控制器需要 `pyserial==3.5`（`requirements.txt`）。未安装时也可从源码运行
-（`PYTHONPATH=src python -m dualshare.demo`；PowerShell：`$env:PYTHONPATH="src"`）。
+真实串口客户端/控制器才会导入 `pyserial==3.5`（`requirements.txt`，本项目唯一第三方运行时依赖）；
+核心、测试与演示只用标准库。未安装时也可从源码运行（`PYTHONPATH=src python -m dualshare.demo`；PowerShell：`$env:PYTHONPATH="src"`）。
 
 ---
 
@@ -112,8 +111,11 @@ python scripts/test_host_pair.py --port COM6 --key-file P2.key --name B --run-id
 ├── CONTRIBUTING.md            贡献指南（默认英文）
 ├── CONTRIBUTING.zh-CN.md      中文贡献指南
 ├── SECURITY.md                安全策略（英文入口）
+├── SUPPORT.md                 支持范围与问题分流
 ├── CODE_OF_CONDUCT.md         行为准则
 ├── LICENSE                    MIT
+├── .gitattributes             LF 行尾规范化
+├── .editorconfig              编辑器编码/空白默认
 ├── pyproject.toml             打包配置（src 布局、CLI 入口）
 ├── requirements.txt           pyserial==3.5
 ├── src/
@@ -125,7 +127,7 @@ python scripts/test_host_pair.py --port COM6 --key-file P2.key --name B --run-id
 │       ├── client.py          主机 CLI 客户端
 │       ├── gui.py             tkinter 桌面文件管理器
 │       └── demo.py            无硬件端到端演示
-├── tests/                     单元测试与 v1.1.0 加固回归测试
+├── tests/                     单元测试与加固回归测试
 ├── scripts/                   密钥生成、双机验收、预检、保守安装
 ├── configs/                   systemd 单元、udev 规则、fstab/离线模板
 ├── firmware/pico_cdc_uart/    RP2040 USB CDC ↔ UART 桥固件源码（未在此构建）
@@ -140,7 +142,7 @@ python scripts/test_host_pair.py --port COM6 --key-file P2.key --name B --run-id
 
 | 文档 | 内容 |
 |---|---|
-| [`docs/zh-CN/analysis.md`](docs/zh-CN/analysis.md) | 最新版本判定、四套资料对比、审计发现 F1–F9、修复验证与遗留风险 |
+| [`docs/zh-CN/analysis.md`](docs/zh-CN/analysis.md) | 上游版本评估、三种版本对比、审计发现 F1–F9、修复验证与遗留风险 |
 | [`docs/zh-CN/architecture.md`](docs/zh-CN/architecture.md) | 架构、数据流、DSXN/1 帧格式、全部操作与不变量 |
 | [`docs/zh-CN/installation.md`](docs/zh-CN/installation.md) | BOM/接线、控制端挂载与安装、密钥分发、客户端运行、安全弹出 |
 | [`docs/zh-CN/security.md`](docs/zh-CN/security.md) | 威胁模型、已具备/未具备、生产安全门槛 |
@@ -156,4 +158,4 @@ python scripts/test_host_pair.py --port COM6 --key-file P2.key --name B --run-id
 - 许可证：**MIT**（见 [`LICENSE`](LICENSE)）。保留上游版权声明：`Copyright (c) 2026 DualShare XN reference engineering contributors`。
 - 上游来源：`DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`（v1.0-EVK，MIT）。
 - 第三方组件（Pico SDK / TinyUSB / pyserial）遵从各自许可证；量产前须完成 SBOM 与合规评估。
-- 专利：资料中的 X1 专利文件仅为未提交、未授权的草案；本仓库不授予任何专利权，也不构成 FTO 结论。
+- 专利：上游 X1 专利草案未提交、未授权；本仓库不授予任何专利权，也不构成 FTO 结论。

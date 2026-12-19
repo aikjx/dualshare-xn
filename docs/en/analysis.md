@@ -1,23 +1,23 @@
-# Latest-Version Analysis and Open-Source Report
+# Upstream Release Evaluation and Open-Source Hardening Report
 
 English (default) | [简体中文](../zh-CN/analysis.md)
 
-Date: 2026-12-18  
-Subject: All material related to "multi-USB / multi-computer real-time data sharing" in `C:\Users\mo\Downloads\96_代码副本`  
-Output: this repository `dualshare-xn` v1.2.0 (open-source hardened edition based on the latest v1.0-EVK)
+Date: 2026-12-19  
+Subject: Upstream DualShare XN pure-USB release evaluation and open-source hardening audit (baseline v1.0-EVK, 2026-11-13)  
+Output: this repository `dualshare-xn` v1.2.1 (open-source hardened edition based on the latest v1.0-EVK)
 
 ---
 
-## 1. Material Inventory and "Latest Version" Determination
+## 1. Upstream Release Evaluation and Baseline Determination
 
-### 1.1 Related Archives in the Directory (by modification time)
+### 1.1 Candidate DualShare Releases (by release timestamp)
 
 | File | Modified | Size | Role |
 |---|---|---:|---|
 | `DualShare_X1_Engineering_Kit_v0.3.zip` | 2026-11-13 08:20 | 4,841,513 B | DualShare X1 engineering kit v0.3: Go controller + **USB NCM virtual NIC + HTTPS Web UI**; target hardware is dual USB-C Device ports + PCIe x1 independent USB Host |
 | `DualShare_X1_CN_PCT_Patent_Drafts_2026-11-13.zip` | 2026-11-13 08:37 | 433,371 B | X1 China/PCT patent drafts (**unfiled, ungranted**, with FTO risk memo) |
 | `DualShare_XN_OffShelf_Kit_V1.zip` | 2026-11-13 10:21 | 574,500 B | DualShare XN off-the-shelf kit v1.0: Raspberry Pi 4B + switch + 2×USB→RJ45 + **private SMB** (USB-Ethernet route) |
-| `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13 (1).zip` | **2026-11-13 11:21** | 819,730 B | **DualShare XN pure-USB enterprise validation kit v1.0-EVK**: Python server/CLI/GUI + USB CDC ACM ↔ UART serial links + Pico firmware source, **network completely removed** |
+| `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13.zip` | **2026-11-13 11:21** | 819,730 B | **DualShare XN pure-USB enterprise validation kit v1.0-EVK**: Python server/CLI/GUI + USB CDC ACM ↔ UART serial links + Pico firmware source, **network completely removed** |
 
 SHA-256 of the four DualShare archives (full values):
 
@@ -25,24 +25,23 @@ SHA-256 of the four DualShare archives (full values):
 0e8c0351fd0c0dd77e139e041eeba27cd1afd5b3ea127fa72c75f2b3ee76dc2b *DualShare_X1_Engineering_Kit_v0.3.zip
 74587b8e37004cdfcbb7765190687dcdea90147a960cc3d0da2a8b7b475dd416 *DualShare_X1_CN_PCT_Patent_Drafts_2026-11-13.zip
 b46bacff3be19bd50d87e8fb48225acd2e790db21c080c87fdedea75781bf07d *DualShare_XN_OffShelf_Kit_V1.zip
-2b87e99de2803775dbb2a7ed46f5b0c8260fe7fdd84596c36391d64fd88c89b4 *DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13 (1).zip
+2b87e99de2803775dbb2a7ed46f5b0c8260fe7fdd84596c36391d64fd88c89b4 *DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13.zip
 ```
 
-> The `(1)` in the filename is a download-copy naming artifact; there is no duplicate without `(1)` in the directory, so no content merge was performed.
+> Archive sizes, timestamps and SHA-256 values are recorded for provenance; the upstream baseline was used read-only.
 
 ### 1.2 Conclusion
 
-**Latest version = `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13` (v1.0-EVK, 2026-11-13 11:21).**
+**Upstream baseline = `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13` (v1.0-EVK, 2026-11-13 11:21).**
 
 Rationale:
 
-1. It is later than the X1 engineering kit (08:20), X1 patent drafts (08:37) and XN off-the-shelf kit (10:21), and is the last-modified DualShare artifact;
-2. Architecturally it is the final XN form: the release notes state it keeps multi-host file-level consistency while **removing network dependency**, using USB CDC ACM + UART for two or more independent hosts;
-3. The directory also contains later `src.zip` (2026-12-16) and unrelated packages (`ip-compliance-*`, `nexus_*`, `ProgramVault_*`, `Cloudflare-Static-Deploy-v1.zip`), which are respectively an `aibot_common` RPA script set, IP compliance scanning, quant research/sales OS, a CNC/PLC program vault, and a static site deployment. They are **unrelated to multi-USB multi-host data sharing** and excluded; `ProgramVault_*` belongs to a separate existing synthesis project.
+1. It has the latest release timestamp among the candidate DualShare archives, later than the X1 engineering kit (08:20), X1 patent drafts (08:37) and XN off-the-shelf kit (10:21);
+2. Architecturally it is the final XN form: the release notes state it keeps multi-host file-level consistency while **removing network dependency**, using USB CDC ACM + UART for two or more independent hosts.
 
-### 1.3 Comparison of the Four DualShare Editions
+### 1.3 Comparison of the Three DualShare Editions
 
-| Dimension | X1 v0.3 | XN OffShelf v1 | XN PureUSB v1.0-EVK (latest) |
+| Dimension | X1 v0.3 | XN OffShelf v1 | XN PureUSB v1.0-EVK (baseline) |
 |---|---|---|---|
 | Host→controller physical link | USB-C Device, controller exposes **USB NCM NIC** | USB→RJ45 NIC + gigabit switch | **USB CDC ACM serial** (Pico) + 3.3V UART |
 | What the host sees | Virtual NIC + HTTPS Web UI / SMB | SMB network share | USB serial port (COM / ttyACM), **no network interface** |
@@ -123,7 +122,7 @@ Confirmed **correct behavior** (existing upstream, unchanged): path traversal/ab
 - Engineering: `scripts/` (`provision_keys.py`, `test_host_pair.py`, `check_controller.sh`, `install_controller.sh` adapted to `src/` layout and avoiding insecure permissive modes), `configs/` (systemd/udev/fstab/offline templates), `firmware/pico_cdc_uart/` (upstream source retained verbatim, not built), `pyproject.toml` (src layout + CLI entry points), `requirements.txt`, `LICENSE`, `.gitignore`, `.github/`.
 - Documentation (English default + Chinese translation): `README.md` / `README.zh-CN.md`, `CHANGELOG.md` / `CHANGELOG.zh-CN.md`, `CONTRIBUTING.md` / `CONTRIBUTING.zh-CN.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`; topic docs in `docs/en/` and `docs/zh-CN/` for `analysis`, `architecture`, `installation`, `security`, `acceptance`, `operations`, `roadmap-and-gen2`.
 
-### 5.2 Measured Record (local Windows, Python 3.8.8)
+### 5.2 Measured Record (Windows, Python 3.8.8)
 
 | Check | Command | Result |
 |---|---|---|
@@ -153,7 +152,7 @@ Note: local `go` is 1.16 and cannot rerun the X1 Go suite (requires Go 1.23); th
 
 ---
 
-## 7. Why MIT and Material Trade-Offs
+## 7. License Choice and Scope Trade-offs
 
 - The three relevant upstream packages (X1, XN OffShelf, XN PureUSB) all declare MIT; keeping the upstream copyright notice and `LICENSE` allows lawful rewrite/redistribution with no copyleft conflict. Licenses and SBOM obligations for third-party components (pico-sdk, TinyUSB, pyserial) are stated in `docs/en/roadmap-and-gen2.md`.
 - **Not included in the repository**: upstream `docs/*.docx`, `*.pdf` binary manuals and `release/*.pyz` prebuilt artifacts, `SHA256SUMS.txt` (stale, points to old layout); engineering conclusions were rewritten into this repository's `docs/` and corrected for the new layout.
