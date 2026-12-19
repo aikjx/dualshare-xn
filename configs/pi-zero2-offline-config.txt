@@ -1,0 +1,4 @@
+# Add these lines to /boot/firmware/config.txt on Raspberry Pi OS Zero 2 W.
+# RF silicon still physically present! This is software-disabled RF, not a certified radio-free product.
+dtoverlay=disable-wifi
+dtoverlay=disable-bt

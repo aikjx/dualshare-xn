@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.13)
+include(pico_sdk_import.cmake)
+project(dsxn_pico_cdc_uart C CXX ASM)
+pico_sdk_init()
+add_executable(dsxn_pico_cdc_uart main.c usb_descriptors.c)
+target_include_directories(dsxn_pico_cdc_uart PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_link_libraries(dsxn_pico_cdc_uart PRIVATE pico_stdlib hardware_uart tinyusb_device tinyusb_board)
+pico_add_extra_outputs(dsxn_pico_cdc_uart)

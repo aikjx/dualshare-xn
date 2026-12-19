@@ -1,0 +1,3 @@
+# Example only: replace UUID, filesystem type, options, and permissions using `blkid`.
+# NEVER run mkfs on an existing user USB disk.
+# UUID=XXXX-YYYY /mnt/dualshare exfat defaults,nofail,uid=1001,gid=1001,umask=007 0 0

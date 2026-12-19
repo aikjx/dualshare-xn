@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dualshare-xn-usb-only"
+version = "1.1.0"
+requires-python = ">=3.8"
+dependencies = ["pyserial==3.5"]
+description = "Multi-host shared USB storage over serial-only links, DSXN/1 reference implementation"
+license = {text = "MIT"}
+
+[project.scripts]
+dualshare-usb-host = "dualshare.client:main"
+dualshare-usb-server = "dualshare.server:main"
+dualshare-usb-gui = "dualshare.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dualshare*"]

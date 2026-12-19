@@ -1,0 +1,3 @@
+# DEV template: replace USB VID/PID/unique serial for each USB-UART adapter.
+# Example only: KERNEL=="ttyUSB*", ATTRS{serial}=="<ACTUAL_UNIQUE_SERIAL>", SYMLINK+="dualshare-controller-1", MODE="0660", GROUP="dualshare"
+# Do not use overbroad MODE="0666" or allow untrusted local users to open USB-UART ports.

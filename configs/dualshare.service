@@ -1,0 +1,26 @@
+[Unit]
+Description=DualShare XN USB-only File Controller (evaluation reference)
+After=local-fs.target
+RequiresMountsFor=/mnt/dualshare
+ConditionPathIsMountPoint=/mnt/dualshare
+
+[Service]
+Type=simple
+User=dualshare
+Group=dualshare
+WorkingDirectory=/opt/dualshare
+ExecStart=/opt/dualshare/venv/bin/python -m dualshare.server --config /etc/dualshare/server.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/mnt/dualshare /var/log/dualshare-audit.jsonl
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
