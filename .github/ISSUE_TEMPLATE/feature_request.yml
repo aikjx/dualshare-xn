@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a scoped improvement that respects the project boundaries
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What concrete limitation are you addressing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundary and security impact
+      description: Explain impact on DSXN/1 compatibility, path sandbox, single-owner model, and honest validation claims.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Planned tests
+      description: Which regression/failure tests will prove the change?
+    validations:
+      required: true

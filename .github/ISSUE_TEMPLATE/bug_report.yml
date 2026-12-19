@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible software defect in DualShare XN
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here; follow SECURITY.md instead.
+        Remember this is a software reference implementation, not a certified product.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "e.g. v1.2.0 or commit sha"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - protocol
+        - session
+        - store
+        - server
+        - client
+        - gui
+        - scripts / configs
+        - documentation
+        - firmware
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, hardware (if any), and whether real serial hardware was involved.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include exact commands and minimal inputs. Never include real keys or customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+    validations:
+      required: true

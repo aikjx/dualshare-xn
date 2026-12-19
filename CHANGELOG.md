@@ -1,53 +1,112 @@
 # Changelog
 
-## v1.1.0 — 开源强化版（2026-12-18，基线 v1.0-EVK 2026-11-13）
+English (default) | [简体中文](CHANGELOG.zh-CN.md)
 
-本版本对 `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`（v1.0-EVK）做开源化整理与缺陷修复，
-**线协议 DSXN/1 不变**，既有 v1.0-EVK 客户端与服务端可直接互通。
+All notable changes to this project are documented here. Format loosely follows Keep a Changelog;
+versions follow Semantic Versioning for the software reference implementation.
 
-### Fixed
+## v1.2.0 — Enterprise Layout and Bilingual Documentation (2026-12-18)
 
-- **`store.upload_begin` 目录目标**：原实现对已存在目录调用 `upload_begin(path='dir', expected=None)` 会成功
-  分配暂存句柄与占位（`_etag` 对目录返回 `None`），随后 `upload_finish` 在 `os.replace` 处失败并留下句柄。
-  现改为冲突拒绝（`destination is not a regular file`），且不产生任何暂存状态。
-- **`store.upload_finish` 失败清理**：哈希/大小不符、版本冲突或 `os.replace` 失败时原实现保留
-  `active` / `reservations` 与打开的暂存文件，直到客户端显式 `upload_abort` 或端口断开。现任何失败路径
-  都会关闭并删除暂存文件、释放占位，另一主机可立即重试。
-- **跨平台文件名安全**：新建路径（`mkdir`、`rename` 目标、`upload_begin` 目标）拒绝 Windows 保留设备名
-  （`CON`/`PRN`/`AUX`/`NUL`/`COM1-9`/`LPT1-9`，含扩展名形式如 `nul.txt`）、尾随点或空格、`<>:"|?*` 与控制字符，
-  避免 Windows 客户端无法打开/删除共享卷上的文件。只读访问已存在的历史文件不受影响。
-- **`client.upload(overwrite=True)`**：远端文件不存在时原实现因 `stat` 抛 `not found` 直接失败；
-  现在视为新建文件。远端已存在但仍用 `expected` 做乐观版本校验。
-- **`session.hello`**：非法的 `hello`（如非法 nonce）原实现在校验前就调用 `abort_actor`，会误中断同端口
-  在途上传；现在先校验 nonce 再回收。合法的 `hello` 仍按协议释放旧连接遗留的上传。
-- **`session` 序号校验**：布尔 `True` 在 Python 中与整数 `1` 相等，原检查可被 `seq: true` 绕过；
-  现在显式拒绝布尔值。
-- **`server.validate_config`**：补齐 `volume_mount` / `volume_uuid`、端口槽位与设备唯一性、槽位合法性、
-  密钥 hex 校验、波特率类型与范围；`main` 对坏配置给出明确 CLI 错误而非回溯异常。
-- **`server.worker` 坏帧重同步**：超长/无换行帧被 `readline(MAX_LINE+1)` 截断后，排空该行剩余字节
-  （有界）再返回错误，避免后续帧错位。
-- **`session` 异常收敛**：单请求的存储/OS 异常统一转为签名错误响应，不终止端口线程。
-- **测试可移植性**：上游 `test_empty_upload` 使用仍处于打开状态的 `NamedTemporaryFile`，在 Windows 上
-  必然 `PermissionError`；现改用 `mkstemp` 并关闭后上传。
-
-### Added
-
-- `dualshare.demo`：无硬件三主机端到端演示（并发独立上传、同名创建竞争、版本冲突、只读拒绝、事件增量）。
-- `tests/test_hardening.py`：针对上述修复的回归测试（共 14 项，含配置校验、坏帧排空、协议 ASCII 严格性）。
-- `docs/ANALYSIS.md`：最新版本判定、四套资料对比、审计发现（F1–F9）与修复证据。
-- 完整的开源工程文档：README、CHANGELOG、`docs/ARCHITECTURE.md`、`docs/INSTALL.md`、`docs/SECURITY.md`、
-  `docs/ACCEPTANCE.md`、`docs/OPERATIONS.md`、`docs/ROADMAP-AND-GEN2.md`。
-- `docs/` 中吸收自上游 EVK 的采购/接线/验收/合规结论，并统一修订为当前目录结构。
+Repository engineering release; **wire protocol DSXN/1 unchanged**.
 
 ### Changed
 
-- `pyproject.toml`：版本 1.1.0，`requires-python >=3.8`（实测 3.8.8），补 GUI 入口 `dualshare-usb-gui`。
-- `configs/dualshare.service` 与安装脚本适配单目录结构（`/opt/dualshare`，不再嵌套 `software/`）。
-- `protocol.decode` 拒绝非 ASCII 帧；`protocol.encode` 仍输出 ASCII（`ensure_ascii=True`）保持兼容。
-- `client.py` 移除 Python 3.8 不支持的赋值表达式写法，去除未使用导入。
+- Moved the Python package to a `src/` layout (`src/dualshare/`) and updated `pyproject.toml`
+  (`[tool.setuptools] package-dir`, `[tool.setuptools.packages.find] where = ["src"]`), CLI entry points,
+  project metadata and URLs. Version bumped to `1.2.0`.
+- Tests and `scripts/test_host_pair.py` add `src/` to `sys.path`; the controller installer copies
+  `src/dualshare/` to `/opt/dualshare/dualshare`.
+- Reorganized documentation into `docs/en/` (English, default) and `docs/zh-CN/` (Chinese translation) with
+  matching English topic filenames (`analysis`, `architecture`, `installation`, `security`, `acceptance`,
+  `operations`, `roadmap-and-gen2`).
+- Made English the default documentation language: `README.md` is English with a link to `README.zh-CN.md`;
+  added bilingual `CHANGELOG.zh-CN.md` and `CONTRIBUTING.zh-CN.md`.
+- Updated the `my-projects` index entry to the new version and layout.
+
+### Added
+
+- Community/governance files: `CONTRIBUTING.md`, `CONTRIBUTING.zh-CN.md`, `SECURITY.md` (root GitHub
+  security policy), `CODE_OF_CONDUCT.md`.
+- `.github/` automation and templates: CI workflow (tests, demo, compile, shell syntax, docs links across
+  Ubuntu/Windows/macOS, Python 3.8/3.12), issue forms, pull-request template.
+- `scripts/check_docs_links.py`: local Markdown link checker used by CI.
 
 ### Unchanged boundaries
 
-- 仍是**低速 P0 参考实现**（460800 baud UART）；不是高速盘替代品。
-- 真实 Pico 固件编译/烧录、真实双电脑 USB 链路、PCB/EMC/安规/量产认证**未执行**。
-- HMAC 不加密文件内容；无人类账号认证、无速率限制、无固件签名/安全启动。
+- No protocol, cryptographic, or storage-behavior changes; software-level L0 evidence remains valid.
+- Still a low-speed P0 reference implementation; real hardware, firmware build/flash, PCB/EMC, safety and
+  production certification are not done.
+
+## v1.1.0 — Open-Source Hardened Edition (2026-12-18; baseline v1.0-EVK 2026-11-13)
+
+Open-source cleanup and defect fixes on top of `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13`
+(v1.0-EVK). **Wire protocol DSXN/1 unchanged**; existing v1.0-EVK clients and controller interoperate
+directly.
+
+### Fixed
+
+- **`store.upload_begin` directory target**: previously `upload_begin(path='dir', expected=None)` against
+  an existing directory succeeded, allocating a staging handle and reservation (`_etag` returns `None` for a
+  directory), then `upload_finish` failed at `os.replace` leaving handles behind. Now rejected as a conflict
+  (`destination is not a regular file`) without creating any staging state.
+- **`store.upload_finish` failure cleanup**: previously hash/size mismatch, version conflict or `os.replace`
+  failure retained `active` / `reservations` and the open staging file until an explicit `upload_abort` or
+  port disconnect. Now every failure path closes and deletes staging and releases the reservation so another
+  host can retry immediately.
+- **Cross-platform filename safety**: new paths (`mkdir`, `rename` destination, `upload_begin` destination)
+  reject Windows reserved device names (`CON`/`PRN`/`AUX`/`NUL`/`COM1-9`/`LPT1-9`, including extension
+  forms such as `nul.txt`), trailing dot or space, `<>:"|?*`, and control characters, preventing files that
+  Windows clients cannot open or delete. Read-only access to existing legacy files is unaffected.
+- **`client.upload(overwrite=True)`**: previously failed when the remote file did not exist because `stat`
+  raised `not found`; now treated as a new file. Existing remote files still use `expected` for optimistic
+  version checking.
+- **`session.hello`**: an invalid `hello` (e.g. bad nonce) previously called `abort_actor` before validation
+  and could abort an in-flight upload on the same port; now nonce is validated before reclaiming. A valid
+  `hello` still releases uploads left by an old connection per protocol.
+- **`session` sequence validation**: Python `True == 1` let `seq: true` pass the original check; booleans are
+  now explicitly rejected.
+- **`server.validate_config`**: added validation for `volume_mount` / `volume_uuid`, unique slots and
+  devices, valid slot strings, hex secrets, and baud type/range; `main` now reports bad config via a clear CLI
+  error instead of a traceback.
+- **`server.worker` bad-frame resync**: after an oversized/no-newline frame is truncated by
+  `readline(MAX_LINE+1)`, drain the rest of that line (bounded) before returning the error to avoid
+  subsequent frame misalignment.
+- **`session` exception containment**: per-request storage/OS exceptions are uniformly converted to signed
+  error responses without terminating the port thread.
+- **Test portability**: upstream `test_empty_upload` used a still-open `NamedTemporaryFile`, which always
+  raises `PermissionError` on Windows; now uses `mkstemp`, closed before upload.
+
+### Added
+
+- `dualshare.demo`: hardware-free three-host end-to-end demo (concurrent independent uploads, same-name
+  creation race, version conflict, read-only rejection, incremental events).
+- `tests/test_hardening.py`: regression tests for the fixes above (14 items including config validation,
+  bad-frame drain, protocol ASCII strictness).
+- `docs/en/analysis.md` and `docs/zh-CN/analysis.md`: latest-version determination, four-edition comparison,
+  audit findings (F1–F9) and fix evidence.
+- Complete open-source documentation: README, CHANGELOG, `architecture`, `installation`, `security`,
+  `acceptance`, `operations`, `roadmap-and-gen2` (bilingual).
+- Procurement/wiring/acceptance/compliance conclusions adapted from the upstream EVK into the new layout.
+
+### Changed
+
+- `pyproject.toml`: version 1.1.0, `requires-python >=3.8` (tested on 3.8.8), added GUI entry point
+  `dualshare-usb-gui`.
+- `configs/dualshare.service` and installer adapted to a single-directory layout (`/opt/dualshare`, no
+  nested `software/`).
+- `protocol.decode` rejects non-ASCII frames; `protocol.encode` remains ASCII (`ensure_ascii=True`) for
+  compatibility.
+- `client.py` removed assignment expressions unsupported by Python 3.8 and unused imports.
+
+### Unchanged boundaries
+
+- Still a **low-speed P0 reference implementation** (460800 baud UART), not a high-speed disk replacement.
+- Real Pico firmware build/flash, real two-computer USB links, PCB/EMC, safety and production certification
+  are **not executed**.
+- HMAC does not encrypt file contents; no human identity, no rate limiting, no signed firmware/secure boot.
+
+## v1.0-EVK — Upstream Baseline (2026-11-13)
+
+Upstream `DualShare_XN_PureUSB_Enterprise_EVK_v1_2026-11-13` (MIT): Python serial server/CLI/GUI, HMAC
+sessions, single-owner volume store, Pico CDC↔UART firmware source, EVK documentation. See
+`docs/en/analysis.md` for comparison with the earlier X1 and XN OffShelf editions.

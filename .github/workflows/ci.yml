@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit and regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Hardware-free end-to-end demo
+        run: python -m dualshare.demo
+        env:
+          PYTHONPATH: src
+
+      - name: Bytecode compile
+        run: python -m compileall -q src tests scripts
+
+      - name: Documentation links
+        run: python scripts/check_docs_links.py
+
+      - name: Shell script syntax
+        if: runner.os == 'Linux'
+        run: bash -n scripts/check_controller.sh scripts/install_controller.sh

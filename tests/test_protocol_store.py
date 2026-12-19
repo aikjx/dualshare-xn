@@ -8,8 +8,9 @@ import threading
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SRC = ROOT / 'src'
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
 from dualshare.protocol import encode, decode, proof, with_mac, ProtocolError
 from dualshare.store import Store, StorageError, Conflict

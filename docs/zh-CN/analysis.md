@@ -1,5 +1,7 @@
 # 最新版本分析与开源化报告
 
+[English (default)](../en/analysis.md) | 简体中文
+
 日期：2026-12-18  
 对象：`C:\Users\mo\Downloads\96_代码副本` 中与「多 USB / 多电脑实时数据打通」相关的全部资料  
 产出：本仓库 `dualshare-xn` v1.1.0（基于最新版 v1.0-EVK 的开源强化版）
@@ -117,18 +119,18 @@ ERROR test_empty_upload: PermissionError: [Errno 13] ... NamedTemporaryFile
 
 ### 5.1 代码变更
 
-- 核心：`dualshare/protocol.py`、`session.py`、`store.py`、`server.py`、`client.py`、`gui.py`（重写整理 + F1–F7 修复）+ 新增 `dualshare/demo.py`、`dualshare/__init__.py`（版本 1.1.0 / `DSXN/1`）。
+- 核心：`src/dualshare/protocol.py`、`session.py`、`store.py`、`server.py`、`client.py`、`gui.py`（重写整理 + F1–F7 修复）+ 新增 `src/dualshare/demo.py`、`src/dualshare/__init__.py`（v1.1.0 起 `DSXN/1`；v1.2.0 迁入 `src/` 布局）。
 - 测试：`tests/test_protocol_store.py`（移植 13 项并修复 F8）、`tests/test_hardening.py`（14 项回归）。
-- 工程：`scripts/`（`provision_keys.py`、`test_host_pair.py`、`check_controller.sh`、`install_controller.sh` 适配新目录并避免不安全的宽松权限）、`configs/`（systemd/udev/fstab/离线模板）、`firmware/pico_cdc_uart/`（上游源码原样保留，未编译）、`pyproject.toml`、`requirements.txt`、`LICENSE`、`.gitignore`。
-- 文档：`README.md`、`CHANGELOG.md`、`docs/ANALYSIS.md`（本文）、`docs/ARCHITECTURE.md`、`docs/INSTALL.md`、`docs/SECURITY.md`、`docs/ACCEPTANCE.md`、`docs/OPERATIONS.md`、`docs/ROADMAP-AND-GEN2.md`。
+- 工程：`scripts/`（`provision_keys.py`、`test_host_pair.py`、`check_controller.sh`、`install_controller.sh` 适配 `src/` 布局并避免不安全的宽松权限）、`configs/`（systemd/udev/fstab/离线模板）、`firmware/pico_cdc_uart/`（上游源码原样保留，未编译）、`pyproject.toml`、`requirements.txt`、`LICENSE`、`.gitignore`。
+- 文档：`README.md`（English default）/`README.zh-CN.md`、`CHANGELOG.md`/`CHANGELOG.zh-CN.md`、`CONTRIBUTING.md`/`CONTRIBUTING.zh-CN.md`、`SECURITY.md`；专题文档 `docs/en/`（English default）与 `docs/zh-CN/`（中文）各含 `analysis`、`architecture`、`installation`、`security`、`acceptance`、`operations`、`roadmap-and-gen2`。
 
 ### 5.2 实测记录（本机 Windows，Python 3.8.8）
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
 | 单元 + 回归测试 | `python -m unittest discover -s tests -v` | **27 项，OK（skipped=1）**；跳过项为 POSIX 冒号文件名用例（Windows 无法创建该类文件） |
-| 无硬件端到端演示 | `python -m dualshare.demo` | `ok=true`：并发独立上传 SHA-256 一致、同名创建竞争仅一胜、版本冲突保留新字节、只读拒绝写、`mkdir` 事件对端可见、只读列表一致 |
-| 字节码编译 | `python -m compileall -q dualshare tests scripts` | 通过 |
+| 无硬件端到端演示 | `python -m pip install -e .` 后 `python -m dualshare.demo`（或 `PYTHONPATH=src python -m dualshare.demo`） | `ok=true`：并发独立上传 SHA-256 一致、同名创建竞争仅一胜、版本冲突保留新字节、只读拒绝写、`mkdir` 事件对端可见、只读列表一致 |
+| 字节码编译 | `python -m compileall -q src tests scripts` | 通过 |
 | 脚本语法 | `bash -n scripts/check_controller.sh scripts/install_controller.sh` | 通过 |
 | 模块导入 | 导入 `dualshare` 全部子模块 | 通过（`gui` 仅导入 tkinter，不自动开窗） |
 | 真实串口/固件/双机 | — | **未执行**（无硬件、无 Pico SDK 工具链） |
@@ -154,6 +156,6 @@ ERROR test_empty_upload: PermissionError: [Errno 13] ... NamedTemporaryFile
 
 ## 7. 为什么选 MIT 开源与资料取舍
 
-- 上游三份相关包（X1、XN OffShelf、XN PureUSB）均声明 MIT；保留上游版权声明与 `LICENSE` 即可合法重写/再分发，无 copyleft 冲突。第三方组件（pico-sdk、TinyUSB、pyserial）许可证与 SBOM 义务在 `docs/ROADMAP-AND-GEN2.md` 声明。
+- 上游三份相关包（X1、XN OffShelf、XN PureUSB）均声明 MIT；保留上游版权声明与 `LICENSE` 即可合法重写/再分发，无 copyleft 冲突。第三方组件（pico-sdk、TinyUSB、pyserial）许可证与 SBOM 义务在 `docs/zh-CN/roadmap-and-gen2.md` / `docs/en/roadmap-and-gen2.md` 声明。
 - **未纳入仓库**：上游 `docs/*.docx`、`*.pdf` 二进制手册与 `release/*.pyz` 预打包产物、`SHA256SUMS.txt`（指向旧目录结构，已失效）；相关工程结论改写入本仓库 `docs/` 并按新目录校正。
 - 开源边界：本仓库只开源软件参考实现与文档。量产所需 PCB/Gerber、BOM 询价、认证报告、专利正式文本均**不存在于本仓库**，不得据本仓库对外宣称已取得认证或专利。

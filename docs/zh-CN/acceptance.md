@@ -1,5 +1,7 @@
 # 验收矩阵与测试证据
 
+[English (default)](../en/acceptance.md) | 简体中文
+
 ## 1. 分级与状态
 
 | 级别 | 内容 | 当前状态 |
@@ -52,4 +54,4 @@
 
 - 460800 baud、8N1：UART 原始上限 46,080 B/s；叠加 Base64（+33%）、JSON 封装与 768 B 块后有效吞吐更低。
 - 1 MB 文件理论最快 > 21 s（仅按 UART 原始上限，未计协议开销），实际需实测记录。
-- 不得声称具备 MB/s 级或工业高速存储性能；高速需求见 `docs/ROADMAP-AND-GEN2.md`。
+- 不得声称具备 MB/s 级或工业高速存储性能；高速需求见 `docs/zh-CN/roadmap-and-gen2.md`（English: `docs/en/roadmap-and-gen2.md`）。

@@ -1,5 +1,7 @@
 # 运维、故障恢复与升级
 
+[English (default)](../en/operations.md) | 简体中文
+
 ## 1. 日常 SOP
 
 1. 上电前检查电源、Hub 供电与接线；确认中央控制器挂载 `/mnt/dualshare` 且 UUID 正确。
@@ -27,7 +29,7 @@
 
 1. 维护窗口内先备份 U 盘与 `/etc/dualshare/server.json`（密钥单独保管）。
 2. 更新前在测试目录运行 `python -m unittest discover -s tests -v` 与 `python -m dualshare.demo`。
-3. 停止服务 → 替换 `/opt/dualshare/dualshare` 代码 → `systemctl restart dualshare`。
+3. 停止服务 → 替换 `/opt/dualshare/dualshare` 代码（源：`src/dualshare/`） → `systemctl restart dualshare`。
 4. 固件升级：断开所有主机，保留旧 UF2；按一台 → 两台 → 多台逐步升级；本仓库不含签名固件体系。
 5. 回滚：恢复旧源码目录并重启服务；确认旧版本 `DSXN/1` 互通（本仓库未改协议线格式）。
 

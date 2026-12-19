@@ -15,7 +15,7 @@ fi
 id -u dualshare >/dev/null 2>&1 || useradd --system --home /nonexistent --shell /usr/sbin/nologin --user-group dualshare
 install -d -m 0755 /opt/dualshare /mnt/dualshare
 install -d -m 0700 -o dualshare -g dualshare /etc/dualshare
-cp -a "$ROOT/dualshare" /opt/dualshare/
+cp -a "$ROOT/src/dualshare" /opt/dualshare/
 cp "$ROOT/requirements.txt" /opt/dualshare/
 python3 -m venv /opt/dualshare/venv
 /opt/dualshare/venv/bin/pip install --disable-pip-version-check 'pyserial==3.5'

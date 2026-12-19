@@ -1,5 +1,7 @@
 # 安装、接线与运行
 
+[English (default)](../en/installation.md) | 简体中文
+
 > 仅使用**已完整备份的测试 U 盘**；任何情况下都不要让脚本自动格式化或 `fsck` 修复客户盘。
 
 ## 1. 采购（X2 低成本 P0 验证，价格为上游参考量级而非报价）
@@ -79,7 +81,7 @@ sudo bash scripts/install_controller.sh apply
 python3 scripts/provision_keys.py --ports 2 --out "$HOME/dsxn-pairing"
 ```
 
-`install_controller.sh apply` 会：创建 `dualshare` 系统用户、复制 `dualshare/` 到 `/opt/dualshare`、创建 venv 并安装 pyserial、安装 systemd 单元、创建空审计日志；**不修改 fstab、不碰 U 盘、不自动启动服务**。
+`install_controller.sh apply` 会：创建 `dualshare` 系统用户、复制 `src/dualshare/` 到 `/opt/dualshare/dualshare`、创建 venv 并安装 pyserial、安装 systemd 单元、创建空审计日志；**不修改 fstab、不碰 U 盘、不自动启动服务**。
 
 编辑 `~/dsxn-pairing/server.json`：
 
@@ -99,7 +101,7 @@ sudo systemctl status dualshare
 
 ## 6. 客户端运行
 
-每台电脑安装 Python 3.8+ 与 `pyserial==3.5`，使用自己的端口与 `Pn.key`：
+每台电脑安装 Python 3.8+、pyserial，并安装本包（在仓库根目录执行 `python -m pip install .`；或在仓库内以 `PYTHONPATH=src` 运行）。使用自己的端口与 `Pn.key`：
 
 ```sh
 python -m dualshare.client --port COM5 --key-file P1.key status

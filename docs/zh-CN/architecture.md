@@ -1,5 +1,7 @@
 # 架构与协议（DSXN/1）
 
+[English (default)](../en/architecture.md) | 简体中文
+
 ## 1. 拓扑
 
 ```text
@@ -18,13 +20,13 @@
 
 | 模块 | 职责 |
 |---|---|
-| `dualshare/protocol.py` | DSXN/1 帧编解码（ASCII JSON 单行、≤4096 B、必须以 `\n` 结束）、`proof/verify/with_mac`（HMAC-SHA256）、常量 `CHUNK=768` |
-| `dualshare/session.py` | 每个物理端口一个 `Session`：`hello`/`auth` 握手、角色 `ro|rw`、签名校验、严格 `seq`、分发操作、审计 |
-| `dualshare/store.py` | 单所有者卷存储：路径沙箱、分页列目录、`stat`、`mkdir`、`rename`、软删除、分块上传/原子替换、下载、事件队列 |
-| `dualshare/server.py` | 读取 `server.json` 并校验；每端口起一个串口线程；挂载点/卷 UUID 校验；审计文件写入；坏帧排空；`--test-dir` 需显式环境变量 |
-| `dualshare/client.py` | `DeviceClient`（握手、签名调用、分块上传/下载、分页 `list_all`）+ CLI 子命令 |
-| `dualshare/gui.py` | tkinter 桌面文件管理器：连接、列目录、上传、下载、新建目录、回收站、3 秒轮询 `changes` |
-| `dualshare/demo.py` | 无硬件内存链路演示（3 个模拟主机） |
+| `src/dualshare/protocol.py` | DSXN/1 帧编解码（ASCII JSON 单行、≤4096 B、必须以 `\n` 结束）、`proof/verify/with_mac`（HMAC-SHA256）、常量 `CHUNK=768` |
+| `src/dualshare/session.py` | 每个物理端口一个 `Session`：`hello`/`auth` 握手、角色 `ro|rw`、签名校验、严格 `seq`、分发操作、审计 |
+| `src/dualshare/store.py` | 单所有者卷存储：路径沙箱、分页列目录、`stat`、`mkdir`、`rename`、软删除、分块上传/原子替换、下载、事件队列 |
+| `src/dualshare/server.py` | 读取 `server.json` 并校验；每端口起一个串口线程；挂载点/卷 UUID 校验；审计文件写入；坏帧排空；`--test-dir` 需显式环境变量 |
+| `src/dualshare/client.py` | `DeviceClient`（握手、签名调用、分块上传/下载、分页 `list_all`）+ CLI 子命令 |
+| `src/dualshare/gui.py` | tkinter 桌面文件管理器：连接、列目录、上传、下载、新建目录、回收站、3 秒轮询 `changes` |
+| `src/dualshare/demo.py` | 无硬件内存链路演示（3 个模拟主机） |
 
 ## 3. 帧与会话
 

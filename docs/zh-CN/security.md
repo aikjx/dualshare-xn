@@ -1,5 +1,7 @@
 # 安全架构与威胁模型
 
+[English (default)](../en/security.md) | 简体中文
+
 ## 1. 接口与信任边界
 
 - 主机 USB 侧只暴露 **USB CDC ACM**（串口类），不暴露 USB Ethernet/NCM、RNDIS、SMB、Wi-Fi AP 或 TCP/IP 地址。
